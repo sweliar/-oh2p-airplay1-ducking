@@ -1,0 +1,7 @@
+*.squashfs
+*.bin
+*.tar.gz
+*.sha256
+.env
+.DS_Store
+Thumbs.db
