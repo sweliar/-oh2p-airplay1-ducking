@@ -19,6 +19,8 @@
 .
 ├── config/
 │   └── shairport-sync.conf     # AirPlay 1 配置（默认名 XIAOMI音箱，走 default 通道）
+├── firmware/
+│   └── OH2P_1.62.2_patched.squashfs  # 已编译好的 OH2P v1.62.2 补丁固件（默认 SSH 密码 open-xiaoai）
 ├── device/
 │   ├── boot.sh                 # AirPlay 1 启动与守护脚本（存放在 /data/xiaoai-airplay1/）
 │   ├── duck-daemon.sh          # 小爱唤醒平滑压低/淡入恢复音量守护脚本

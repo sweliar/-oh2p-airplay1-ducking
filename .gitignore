@@ -1,4 +1,5 @@
 *.squashfs
+!firmware/*.squashfs
 *.bin
 *.tar.gz
 *.sha256
