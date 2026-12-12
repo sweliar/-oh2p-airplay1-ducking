@@ -16,12 +16,19 @@
     sleep 1
   fi
 
-  # 启动 AirPlay 1
-  [ -x /data/xiaoai-airplay1/boot.sh ] && /data/xiaoai-airplay1/boot.sh </dev/null >/dev/null 2>&1
+  # 重启 AirPlay 2（nqptp + shairport-sync + watchdog）
+  kill $(ps -w | grep -E '[/]data/airplay/bin/(watchdog|shairport-sync|nqptp)' | awk '{print $1}') 2>/dev/null || true
+  sleep 1
 
-  # 后台启动小爱唤醒自动平滑压音量守护进程
-  if [ -x /data/xiaoai-airplay1/duck-daemon.sh ] && ! ps -w | grep -q '[d]uck-daemon.sh'; then
-    /data/xiaoai-airplay1/duck-daemon.sh </dev/null >/dev/null 2>&1 &
+  start-stop-daemon -S -b -m -p /tmp/nqptp.pid -x /data/airplay/bin/start-nqptp.sh
+  sleep 2
+  start-stop-daemon -S -b -m -p /tmp/shairport2.pid -x /data/airplay/bin/start-shairport.sh
+  sleep 1
+  start-stop-daemon -S -b -m -p /tmp/airplay2-watchdog.pid -x /data/airplay/bin/watchdog.sh
+
+  # 后台启动小爱唤醒自动平滑压音量 + 氛围灯恢复守护进程
+  if [ -x /data/airplay/bin/duck-daemon.sh ] && ! ps -w | grep -q '[d]uck-daemon.sh'; then
+    /data/airplay/bin/duck-daemon.sh </dev/null >/dev/null 2>&1 &
   fi
 ) &
 

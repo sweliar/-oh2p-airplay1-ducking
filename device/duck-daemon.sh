@@ -51,6 +51,8 @@ duck_off() {
   if [ "$cur" = "$DUCK_VOL" ] && [ -n "$ORIG_VOL" ]; then
     fade_vol "$DUCK_VOL" "$ORIG_VOL" 10 80
   fi
+  # 如果 AirPlay 仍在播放中，小爱说完后自动重新点亮律动氛围灯
+  [ -f /tmp/airplay2.active ] && ubus call led show '{"L":14}' >/dev/null 2>&1 || true
   DUCKED=0
 }
 
