@@ -70,6 +70,5 @@ while true; do
         ;;
     esac
   done
-  duck_off
   sleep 2
 done
