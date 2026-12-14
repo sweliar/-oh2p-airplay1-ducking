@@ -9,11 +9,11 @@
     sleep 1
   done
 
-  # 停掉旧进程后，统一交由 watchdog.sh 拉起并看护 mdnsd / nqptp / shairport-sync / duck-daemon
+  # 停掉旧进程后，用 start-stop-daemon 后台脱离会话拉起 watchdog.sh
   kill $(ps -w | grep -E '[/]data/airplay/bin/(watchdog|shairport-sync|nqptp|duck-daemon)' | awk '{print $1}') 2>/dev/null || true
   sleep 1
 
-  [ -x /data/airplay/bin/watchdog.sh ] && /data/airplay/bin/watchdog.sh </dev/null >/dev/null 2>&1 &
-) &
+  [ -x /data/airplay/bin/watchdog.sh ] && start-stop-daemon -S -b -x /data/airplay/bin/watchdog.sh
+) </dev/null >/dev/null 2>&1 &
 
 # 后续要同时运行 open-xiaoai 或其他脚本，直接追加在下面即可（记得末尾加 &）

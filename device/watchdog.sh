@@ -22,7 +22,7 @@ while true; do
   if [ "$MDNS_CNT" -eq 0 ] || [ ! -S /var/run/mdnsd ]; then
     killall -9 mdnsd 2>/dev/null || true
     rm -f /var/run/mdnsd /var/run/mdnsd.pid
-    /usr/bin/mdnsd </dev/null >/dev/null 2>&1 &
+    start-stop-daemon -S -b -x /usr/bin/mdnsd
     sleep 1
     CUR_MDNS="$(get_mdns_pids)"
     NEED_RESTART_AP=1
@@ -46,7 +46,7 @@ while true; do
 
   # 3. 看护 nqptp
   if ! ps -w | grep -q '[/]data/airplay/bin/nqptp'; then
-    /data/airplay/bin/start-nqptp.sh </dev/null &
+    start-stop-daemon -S -b -x /data/airplay/bin/start-nqptp.sh
     sleep 2
     NEED_RESTART_AP=1
   fi
@@ -58,12 +58,12 @@ while true; do
   fi
 
   if ! ps -w | grep -q '[/]data/airplay/bin/shairport-sync'; then
-    /data/airplay/bin/start-shairport.sh </dev/null &
+    start-stop-daemon -S -b -x /data/airplay/bin/start-shairport.sh
   fi
 
   # 5. 看护小爱平滑压音量守护进程
   if [ -x /data/airplay/bin/duck-daemon.sh ] && ! ps -w | grep -q '[d]uck-daemon.sh'; then
-    /data/airplay/bin/duck-daemon.sh </dev/null >/dev/null 2>&1 &
+    start-stop-daemon -S -b -x /data/airplay/bin/duck-daemon.sh
   fi
 
   sleep 20
